@@ -22,8 +22,8 @@ public class Equipo {
 
     public int getNumJugadores() {
         for (int i = 0; i < listaJugadores.length; i++) {
-            if(listaJugadores[i] == null){ //cuando el cosillo sea null devolverá hasta el índice q ha llegado +1.
-                return i + 1;
+            if(listaJugadores[i] == null){ //cuando el cosillo sea null devolverá hasta el índice q ha llegado.
+                return i;
             }
         }
         return NUM_MAX_JUGADORES; //si nunca es null es pq está lleno y devuelve el max yya.
@@ -74,7 +74,7 @@ public class Equipo {
 
     public void venderJugador(String nombreJugador){
         for (int i = 0; i < listaJugadores.length; i++) {
-            if (listaJugadores[i] != null && listaJugadores[i].getNombre().equalsIgnoreCase(nombreJugador)/*Objects.equals(ListaJugadores[i].getNombre(), nombreJugador)*/) {
+            if (listaJugadores[i] != null && listaJugadores[i].getNombre().equalsIgnoreCase(nombreJugador)/*Objects.equals(ListaJugadores[i].getNombre(), nombreJugador)*/) { //objeto.equals NO es estático (lista.equals); clase.equals SÍ lo es (String.equals)
                 listaJugadores[i] = null;
                 for (int j = i; j < listaJugadores.length - 1; j++) {
                     listaJugadores[j] = listaJugadores[j + 1];
