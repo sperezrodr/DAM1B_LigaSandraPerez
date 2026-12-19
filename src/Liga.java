@@ -22,9 +22,17 @@ public class Liga {
         return NUM_MAX_EQUIPOS;
     }
 
-//    public Equipo getEquipo(String nombreEquipo){
-//
-//    }
+    public Equipo getEquipo(String nombreEquipo){
+        if(nombreEquipo == null){
+            return null;
+        }
+        for(Equipo equipo : this.listadoEquipos){
+            if(equipo.getNombre().equalsIgnoreCase(nombreEquipo)){
+                return equipo;
+            }
+        }
+        return null;
+    }
 
     public String getPais() {
         return pais;
